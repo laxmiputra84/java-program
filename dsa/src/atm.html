@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ATM System</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f0f0f0;
+        }
+
+        .box {
+            background: white;
+            width: 300px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input, button {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+        }
+
+        button {
+            background: blue;
+            color: white;
+            border: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="box" id="loginBox">
+    <h2>ATM Login</h2>
+    <input type="number" id="acc" placeholder="Account Number"><br>
+    <input type="password" id="pass" placeholder="Password"><br>
+    <button onclick="login()">Login</button>
+</div>
+
+<!-- ATM MENU -->
+<div class="box hidden" id="atmBox">
+    <h2>ATM Menu</h2>
+
+    <button onclick="deposit()">Deposit</button>
+    <button onclick="withdraw()">Withdraw</button>
+    <button onclick="checkBalance()">Check Balance</button>
+    <button onclick="exitATM()">Exit</button>
+
+    <p id="output"></p>
+</div>
+
+<script>
+    let balance = 1000;
+
+    const account_no = 1234;
+    const password = 1111;
+
+    function login() {
+        let acc = document.getElementById("acc").value;
+        let pass = document.getElementById("pass").value;
+
+        if (acc == account_no && pass == password) {
+            document.getElementById("loginBox").classList.add("hidden");
+            document.getElementById("atmBox").classList.remove("hidden");
+        } else {
+            alert("Invalid Account or Password");
+        }
+    }
+
+    function deposit() {
+        let amount = parseInt(prompt("Enter deposit amount:"));
+
+        if (amount > 0) {
+            balance += amount;
+            document.getElementById("output").innerText = "Updated Balance: " + balance;
+        } else {
+            alert("Invalid amount");
+        }
+    }
+
+    function withdraw() {
+        let amount = parseInt(prompt("Enter withdraw amount:"));
+
+        if (amount > 0 && amount <= balance) {
+            balance -= amount;
+            document.getElementById("output").innerText = "Remaining Balance: " + balance;
+        } else {
+            alert("Insufficient or invalid amount");
+        }
+    }
+
+    function checkBalance() {
+        document.getElementById("output").innerText = "Current Balance: " + balance;
+    }
+
+    function exitATM() {
+        alert("Thank you!");
+        location.reload();
+    }
+</script>
+
+</body>
+</html>
